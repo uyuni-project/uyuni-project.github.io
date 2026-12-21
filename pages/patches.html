@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Uyuni - Patches</title>
-    <meta name="description" content="Uyuni - Stable Version">
+    <meta name="description" content="Uyuni - Security and Patch Releases">
 
     <link rel="apple-touch-icon" sizes="152x152" href="../img/favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon/favicon-32x32.png">
@@ -77,6 +77,7 @@
 
         <div class="subpage-description">
             <div class="subpage-title-back">
+                <span style="display: none;" id="current_version">2026.11</span>
                 <h1>Patches</h1>
                 <a href="../index.html" class="btn btn-primary">
                     <i class="eos-icons">keyboard_arrow_left</i> Go back</a>
@@ -88,57 +89,24 @@
 <div class="container page-wrapper">
     <div class="container">
         <div class="row content-padding subpage-content">
-            <h4><a href="#releasenotes">General information</a></h4>
+
+            <h4 id="releasenotes"><a href="#releasenotes">How Patch Releases Work</a></h4>
             <div class="subpage-content-push-right">
-                <p>Uyuni follows a rolling release model, meaning there is no maintenance for a given Uyuni version and all bugfixes are provided by the next version.</p>
-                <p>However there are some exceptional situations where patches need to be provided, for example for CVEs, and that is what this procedure covers.</p>
+                <p>Starting with the <strong>2026.11 security release</strong> (2026/12/22), Uyuni ships urgent security and high-impact bug fixes through a continuous rebuilding workflow on the existing release line rather than a separate patch channel.</p>
+                <p>Because the update path matches the normal release flow, no separate patch repositories or alternate container registry namespaces are required. Follow the <a href="../pages/stable-version.html">Stable Version</a> instructions to pull refreshed images and upgrade—server first, then proxies and clients.</p>
+                <ul>
+                    <li><a href="../doc/2026.11/release-notes-uyuni-server.html">Server Release Notes</a></li>
+                    <li><a href="../doc/2026.11/release-notes-uyuni-proxy.html">Proxy Release Notes</a></li>
+                </ul>
             </div>
-            <h4><a href="#server">Server</a></h4>
-            <div class="subpage-content-push-right">
-              <ol>
-                <li>Add the patches repository to the Server, if you do not have it already:
-                  <code>$ sudo zypper addrepo https://download.opensuse.org/repositories/systemsmanagement:/Uyuni:/Stable:/Patches/openSUSE_Leap_Micro_5.5/systemsmanagement:Uyuni:Stable:Patches.repo</code>
-                </li>
-                <li>Refresh the metadata:
-                  <code>$ sudo zypper refresh</code>
-                </li>
-                <li>Update the system:
-                  <code>$ sudo transactional-update up</code>
-                </li>
-                <li>Reboot the system:
-                  <code>$ sudo reboot</code>
-                </li>
-                <li>Update the server container:
-                  <code>$ sudo mgradm upgrade podman --image systemsmanagement/uyuni/stable/patches/containers/uyuni/server</code>
-                </li>
-              </ol>
+
+            <div class="alert alert-warning" role="alert">
+                <strong>Legacy note:</strong> Earlier instructions for adding a separate patch repository or switching to patch-specific container paths no longer apply from 2026.11 onward.
             </div>
-            <h4><a href="#proxiesclients">Proxies</a></h4>
-            <div class="subpage-content-push-right">
-              <ol>
-                <li>Add the patches repository to the Proxy, if you do not have it already:
-                  <code>$ sudo zypper addrepo https://download.opensuse.org/repositories/systemsmanagement:/Uyuni:/Stable:/Patches/openSUSE_Leap_Micro_5.5/systemsmanagement:Uyuni:Stable:Patches.repo</code>
-                </li>
-                <li>Refresh the metadata:
-                  <code>$ sudo zypper refresh</code>
-                </li>
-                <li>Update the system:
-                  <code>$ sudo transactional-update up</code>
-                </li>
-                <li>Reboot the system:
-                  <code>$ sudo reboot</code>
-                </li>
-                <li>Update the proxies containers:
-                  <code>$ sudo mgrpxy upgrade podman --httpd-image systemsmanagement/uyuni/stable/patches/containers/uyuni/proxy-httpd --saltbroker-image systemsmanagement/uyuni/stable/patches/containers/uyuni/proxy-salt-broker --squid-image systemsmanagement/uyuni/stable/patches/containers/uyuni/proxy-squid --ssh-image systemsmanagement/uyuni/stable/patches/containers/uyuni/proxy-ssh --tftpd-image systemsmanagement/uyuni/stable/patches/containers/uyuni/proxy-tftpd</code>
-                </li>
-              </ol>
-            </div>
-            <h4><a href="#proxiesclients">Clients</a></h4>
-            <div class="subpage-content-push-right">
-              <ol>
-                <li>Sync all the affected client tools repositories and apply the provided patches</li>
-              </ol>
-            </div>
+
+            <h4>Reporting Bugs</h4>
+            <p>Report regressions or issues at the <a href="https://github.com/uyuni-project/uyuni/issues">Uyuni GitHub repository</a>, including the release date, image tags or digests, and any CVE or Bugzilla references.</p>
+
         </div>
     </div> <!-- #container -->
   <!-- Footer -->
