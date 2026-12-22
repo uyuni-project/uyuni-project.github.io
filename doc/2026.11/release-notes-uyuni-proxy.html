@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="generator" content="Asciidoctor 2.0.18">
+<meta name="generator" content="Asciidoctor 2.0.23">
 <meta name="author" content="Version 2026.11">
 <title>Release notes for Uyuni Proxy</title>
 <style>
@@ -786,7 +786,7 @@ p { margin-bottom: 1.25rem; }
 <h1>Release notes for Uyuni Proxy</h1>
 <div class="details">
 <span id="author" class="author">Version 2026.11</span><br>
-<span id="revdate">2026-11-25 10:17:09 +0100</span>
+<span id="revdate">2026-12-22 17:15:28 +0100</span>
 </div>
 <div id="toc" class="toc">
 <div id="toctitle">Table of Contents</div>
@@ -799,6 +799,11 @@ p { margin-bottom: 1.25rem; }
 <ul class="sectlevel2">
 <li><a href="#_features_and_changes">Features and changes</a>
 <ul class="sectlevel3">
+<li><a href="#_version_2026_11_security_release">Version 2026.11 security release</a>
+<ul class="sectlevel4">
+<li><a href="#_proxy_security_and_dependency_updates">Proxy Security and Dependency Updates</a></li>
+</ul>
+</li>
 <li><a href="#_version_2026_11">Version 2026.11</a></li>
 <li><a href="#_version_2026_10">Version 2026.10</a>
 <ul class="sectlevel4">
@@ -866,7 +871,10 @@ p { margin-bottom: 1.25rem; }
 <div class="ulist">
 <ul>
 <li>
-<p>2026/11/xx: 2026.11 release</p>
+<p>2026/12/22: 2026.11 security release</p>
+</li>
+<li>
+<p>2026/11/26: 2026.11 release</p>
 </li>
 <li>
 <p>2026/10/23: 2026.10 release</p>
@@ -940,6 +948,50 @@ p { margin-bottom: 1.25rem; }
 <div class="sectionbody">
 <div class="sect2">
 <h3 id="_features_and_changes">Features and changes</h3>
+<div class="sect3">
+<h4 id="_version_2026_11_security_release">Version 2026.11 security release</h4>
+<div class="paragraph">
+<p>This is the first Uyuni Proxy patch release produced with a new continuous rebuilding workflow. While Uyuni follows a rolling release model, keeping every full release thoroughly tested and ready can make it difficult to ship urgent security fixes or high-impact bug fixes on the same schedule as feature development. This approach delivers faster updates—including fixes in proxy components, base containers, and runtime dependencies—without waiting for a full feature release.</p>
+</div>
+<div class="paragraph">
+<p>Updating is transparent: pull the refreshed proxy container images (<code>uyuni-proxy-httpd</code>, <code>uyuni-proxy-ssh</code>, <code>uyuni-proxy-salt-broker</code>, <code>uyuni-proxy-squid</code>, and <code>uyuni-proxy-tftpd</code>) and update as usual, without changing registry namespaces or adding separate patch repositories as required by the earlier patch model described in <a href="https://www.uyuni-project.org/pages/patches.html">Uyuni patches</a>.</p>
+</div>
+<div class="sect4">
+<h5 id="_proxy_security_and_dependency_updates">Proxy Security and Dependency Updates</h5>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>SSH and root-login config hardening:</strong> Updated <code>openssh</code> (10.0p2-160000.8.1 in <code>uyuni-proxy-ssh</code>) with backported post-quantum <code>mlkem768nistp256-sha256</code> key exchange enabled by default, tighter <code>0600</code> permissions on <code>*-permit-root-login.conf</code> (<a href="https://bugzilla.suse.com/show_bug.cgi?id=1285690">bsc#1285690</a>), and 11 upstream CVE fixes.</p>
+</li>
+<li>
+<p><strong>HTTP proxy security updates:</strong> Updated <code>apache2</code> to 2.4.72 (<a href="https://bugzilla.suse.com/show_bug.cgi?id=1294594">bsc#1294594</a>) in <code>uyuni-proxy-httpd</code>, fixing 14 CVEs including <code>mod_http2</code> host-name lookup heap corruption/RCE (<a href="https://www.suse.com/security/cve/CVE-2026-137827.html">CVE-2026-137827</a>) and <code>mod_ssl</code> use-after-free flaws (<a href="https://www.suse.com/security/cve/CVE-2026-121991.html">CVE-2026-121991</a>, <a href="https://www.suse.com/security/cve/CVE-2026-130807.html">CVE-2026-130807</a>).</p>
+</li>
+<li>
+<p><strong>TLS, certificates, and networking:</strong></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Updated <code>curl</code> and <code>libcurl</code> to 8.22.0 across proxy containers, resolving connection-reuse mTLS matching (<a href="https://www.suse.com/security/cve/CVE-2026-8932.html">CVE-2026-8932</a>, <a href="https://bugzilla.suse.com/show_bug.cgi?id=1268414">bsc#1268414</a>), Digest auth leaks (<a href="https://www.suse.com/security/cve/CVE-2026-11856.html">CVE-2026-11856</a>, <a href="https://bugzilla.suse.com/show_bug.cgi?id=1268426">bsc#1268426</a>), SSH verification (<a href="https://www.suse.com/security/cve/CVE-2026-12064.html">CVE-2026-12064</a>, <a href="https://bugzilla.suse.com/show_bug.cgi?id=1268427">bsc#1268427</a>), and WebSocket memory exhaustion (<a href="https://www.suse.com/security/cve/CVE-2026-11586.html">CVE-2026-11586</a>, <a href="https://bugzilla.suse.com/show_bug.cgi?id=1268425">bsc#1268425</a>).</p>
+</li>
+<li>
+<p>Updated <code>openssl-3</code> (security fixes including <a href="https://www.suse.com/security/cve/CVE-2026-124709.html">CVE-2026-124709</a>, <a href="https://www.suse.com/security/cve/CVE-2026-35190.html">CVE-2026-35190</a>, <a href="https://www.suse.com/security/cve/CVE-2026-88822.html">CVE-2026-88822</a>, <a href="https://www.suse.com/security/cve/CVE-2026-88823.html">CVE-2026-88823</a>) and restricted hard-wired <code>jitterentropy</code> DRBG seeding to FIPS mode (<a href="https://bugzilla.suse.com/show_bug.cgi?id=1284384">bsc#1284384</a>).</p>
+</li>
+<li>
+<p>Fixed a stack-based buffer overflow in <code>pr_float</code> in <code>libgpg-error</code> (<a href="https://bugzilla.suse.com/show_bug.cgi?id=1263054">bsc#1263054</a>).</p>
+</li>
+<li>
+<p>Updated <code>python-certifi</code> in <code>uyuni-proxy-tftpd</code> to remove compromised eMudhra and Chunghwa Telecom ePKI root CAs (<a href="https://bugzilla.suse.com/show_bug.cgi?id=1286261">bsc#1286261</a>, <a href="https://bugzilla.suse.com/show_bug.cgi?id=1287723">bsc#1287723</a>).</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Storage and RPM updates:</strong> Fixed <code>e2fsck</code> <code>orphan_file</code> handling in <code>e2fsprogs</code> (<a href="https://bugzilla.suse.com/show_bug.cgi?id=1288771">bsc#1288771</a> in <code>uyuni-proxy-squid</code> and <code>uyuni-proxy-ssh</code>), and updated <code>rpm</code> across <code>uyuni-proxy-httpd</code>, <code>uyuni-proxy-salt-broker</code>, <code>uyuni-proxy-squid</code>, <code>uyuni-proxy-ssh</code>, and <code>uyuni-proxy-tftpd</code> with fixes for <code>fapolicyd</code> <code>EAGAIN</code> busy loops and command injection in <code>rpmbuild -t</code> and <code>rpmuncompress</code> (<a href="https://www.suse.com/security/cve/CVE-2026-84837.html">CVE-2026-84837</a>, <a href="https://www.suse.com/security/cve/CVE-2026-78367.html">CVE-2026-78367</a>, <a href="https://www.suse.com/security/cve/CVE-2026-84233.html">CVE-2026-84233</a>, <a href="https://www.suse.com/security/cve/CVE-2026-84838.html">CVE-2026-84838</a>).</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
 <div class="sect3">
 <h4 id="_version_2026_11">Version 2026.11</h4>
 <div class="paragraph">
@@ -1188,7 +1240,7 @@ p { margin-bottom: 1.25rem; }
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-25 10:17:09 +0100
+Last updated 2026-12-22 17:15:28 +0100
 </div>
 </div>
 </body>

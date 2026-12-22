@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="generator" content="Asciidoctor 2.0.18">
+<meta name="generator" content="Asciidoctor 2.0.23">
 <meta name="author" content="Version 2026.11">
 <title>Release notes for Uyuni Server</title>
 <style>
@@ -786,7 +786,7 @@ p { margin-bottom: 1.25rem; }
 <h1>Release notes for Uyuni Server</h1>
 <div class="details">
 <span id="author" class="author">Version 2026.11</span><br>
-<span id="revdate">2026-11-25 13:55:05 +0100</span>
+<span id="revdate">2026-12-22 17:14:14 +0100</span>
 </div>
 <div id="toc" class="toc">
 <div id="toctitle">Table of Contents</div>
@@ -799,6 +799,13 @@ p { margin-bottom: 1.25rem; }
 <ul class="sectlevel2">
 <li><a href="#_features_and_changes">Features and changes</a>
 <ul class="sectlevel3">
+<li><a href="#_version_2026_11_security_release">Version 2026.11 security release</a>
+<ul class="sectlevel4">
+<li><a href="#_uyuni_security_and_bug_fixes">Uyuni Security and Bug Fixes</a></li>
+<li><a href="#_base_container_and_runtime_dependency_updates">Base Container and Runtime Dependency Updates</a></li>
+<li><a href="#_known_issue_stale_repomd_xml_and_updateinfo_404_errors_behind_proxies">Known Issue: stale <code>repomd.xml</code> and <code>updateinfo</code> 404 errors behind proxies</a></li>
+</ul>
+</li>
 <li><a href="#_version_2026_11">Version 2026.11</a>
 <ul class="sectlevel4">
 <li><a href="#_suse_linux_enterprise_server_16_1_and_opensuse_leap_16_1">SUSE Linux Enterprise Server 16.1 and openSUSE Leap 16.1</a></li>
@@ -962,6 +969,7 @@ p { margin-bottom: 1.25rem; }
 <li><a href="#_rhel_native_clients">RHEL native clients</a></li>
 <li><a href="#_registering_spacewalk_2_xred_hat_satellite_5_x_clients_to_uyuni_as_salt_minions">Registering Spacewalk 2.x/Red Hat Satellite 5.x clients to Uyuni as Salt minions</a></li>
 <li><a href="#_ubuntudebian_duplicate_entries_in_sources_list">Ubuntu/Debian: duplicate entries in sources.list</a></li>
+<li><a href="#_salt_ssh_not_available_for_transactional_systems">Salt-SSH not available for transactional systems</a></li>
 </ul>
 </li>
 <li><a href="#_client_tools_notes">Client Tools Notes</a>
@@ -1000,7 +1008,10 @@ p { margin-bottom: 1.25rem; }
 <div class="ulist">
 <ul>
 <li>
-<p>2026/11/xx: 2026.11 release</p>
+<p>2026/12/22: 2026.11 security release</p>
+</li>
+<li>
+<p>2026/11/26: 2026.11 release</p>
 </li>
 <li>
 <p>2026/10/16: 2026.10 release</p>
@@ -1074,6 +1085,129 @@ p { margin-bottom: 1.25rem; }
 <div class="sectionbody">
 <div class="sect2">
 <h3 id="_features_and_changes">Features and changes</h3>
+<div class="sect3">
+<h4 id="_version_2026_11_security_release">Version 2026.11 security release</h4>
+<div class="paragraph">
+<p>This is the first Uyuni patch release produced with a new continuous rebuilding workflow. While Uyuni follows a rolling release model, keeping every full release thoroughly tested and ready can make it difficult to ship urgent security fixes or high-impact bug fixes on the same schedule as feature development. This approach delivers faster updates, including fixes in Uyuni components, base containers, and runtime dependencies, without waiting for a full feature release.</p>
+</div>
+<div class="paragraph">
+<p>Updating is transparent: pull the refreshed container images and update as usual, without changing registry namespaces or adding separate patch repositories as required by the earlier patch model described in <a href="https://www.uyuni-project.org/pages/patches.html">Uyuni patches</a>.</p>
+</div>
+<div class="sect4">
+<h5 id="_uyuni_security_and_bug_fixes">Uyuni Security and Bug Fixes</h5>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Kickstart file download path traversal (<code><a href="https://www.suse.com/security/cve/CVE-2026-127179.html">CVE-2026-127179</a></code>, <a href="https://bugzilla.suse.com/show_bug.cgi?id=1290956">bsc#1290956</a>):</strong> Fixed an unauthenticated arbitrary file read vulnerability via path traversal in kickstart tree downloads (<code>spacewalk-java</code> 5.3.7 in <code>uyuni-server</code>).</p>
+</li>
+<li>
+<p><strong>SCAP content access control (<code><a href="https://www.suse.com/security/cve/CVE-2026-127196.html">CVE-2026-127196</a></code>, <a href="https://bugzilla.suse.com/show_bug.cgi?id=1291798">bsc#1291798</a>):</strong> Restricted global SCAP content management to the Uyuni Administrator role so users in one organization cannot overwrite or delete SCAP content used by other organizations (<code>susemanager-schema</code> 5.3.4 in <code>uyuni-server</code>).</p>
+</li>
+<li>
+<p><strong>WebSocket routing with Tomcat 11.0.30 (<a href="https://bugzilla.suse.com/show_bug.cgi?id=1296258">bsc#1296258</a>):</strong> Fixed <code>/rhn/websocket/*</code> requests returning HTTP 404 after the Tomcat 11.0.30 update, and aligned bundled Java dependencies with <code>postgresql-jdbc</code> 42.7.15, <code>jsch</code> 2.28.7, and <code>apache-commons-codec</code> 1.23.0 (<code>spacewalk-java</code> 5.3.6 in <code>uyuni-server</code>).</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_base_container_and_runtime_dependency_updates">Base Container and Runtime Dependency Updates</h5>
+<div class="paragraph">
+<p>Refreshing the server, proxy, database, attestation, and monitoring container images also brings security backports, bug fixes, and performance improvements from the underlying base packages:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>PostgreSQL and JDBC driver:</strong></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Updated <code>postgresql-jdbc</code> to 42.7.15 (<code>uyuni-server</code>, <code>uyuni-server-attestation</code>), addressing 12 CVEs including SQL injection via quoted text in JDBC escapes, dollar quotes, and <code>E</code> strings (<code><a href="https://www.suse.com/security/cve/CVE-2026-134841.html">CVE-2026-134841</a></code>, <code><a href="https://bugzilla.suse.com/show_bug.cgi?id=1291477">bsc#1291477</a></code>), improper parameter quoting when <code>preferQueryMode=simple</code> is used (<code><a href="https://www.suse.com/security/cve/CVE-2026-134842.html">CVE-2026-134842</a></code>, <code><a href="https://bugzilla.suse.com/show_bug.cgi?id=1291478">bsc#1291478</a></code>), and unclosed connections after unchecked exceptions (<code><a href="https://www.suse.com/security/cve/CVE-2026-134843.html">CVE-2026-134843</a></code>, <code><a href="https://bugzilla.suse.com/show_bug.cgi?id=1291479">bsc#1291479</a></code>).</p>
+</li>
+<li>
+<p>Updated PostgreSQL packages (<code>postgresql18</code> to 18.7 across <code>uyuni-server</code>, <code>uyuni-server-database-migration</code>, and <code>uyuni-server-postgresql</code>, alongside <code>postgresql16</code> to 16.16 and <code>postgresql14</code> to 14.25; <code><a href="https://bugzilla.suse.com/show_bug.cgi?id=1290237">bsc#1290237</a></code>), fixing concurrent composite-type and rowtype handling vulnerabilities (<code><a href="https://www.suse.com/security/cve/CVE-2026-6460.html">CVE-2026-6460</a></code>, <code><a href="https://www.suse.com/security/cve/CVE-2026-116306.html">CVE-2026-116306</a></code>, and related upstream security fixes).</p>
+</li>
+<li>
+<p>Updated the <code>postgresql</code> wrapper package (18-160000.2.1 in <code>uyuni-server</code> and <code>uyuni-server-database-migration</code>) to move <code>/etc/sysconfig/postgresql</code> for <code>alts</code> support (<code><a href="https://bugzilla.suse.com/show_bug.cgi?id=1284974">bsc#1284974</a></code>) and prepare for immutable-mode handling (<code><a href="https://bugzilla.suse.com/show_bug.cgi?id=1245862">bsc#1245862</a></code>).</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Web, proxy, and Salt/Python networking stack:</strong></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Updated <code>apache2</code> to 2.4.72 (<code><a href="https://bugzilla.suse.com/show_bug.cgi?id=1294594">bsc#1294594</a></code>) in <code>uyuni-server</code> and <code>uyuni-proxy-httpd</code>, fixing 14 CVEs including remote code execution/heap corruption in <code>mod_http2</code> host name lookups (<code><a href="https://www.suse.com/security/cve/CVE-2026-137827.html">CVE-2026-137827</a></code>) and <code>mod_ssl</code> use-after-free flaws (<code><a href="https://www.suse.com/security/cve/CVE-2026-121991.html">CVE-2026-121991</a></code>, <code><a href="https://www.suse.com/security/cve/CVE-2026-130807.html">CVE-2026-130807</a></code>).</p>
+</li>
+<li>
+<p>Backported 9 security patches to <code>python-tornado6</code> (6.5-160000.8.1), fixing triple-slash open redirects (<code><a href="https://www.suse.com/security/cve/CVE-2026-126347.html">CVE-2026-126347</a></code>, <code><a href="https://bugzilla.suse.com/show_bug.cgi?id=1290575">bsc#1290575</a></code>), cookie attribute injection via <code>max_age</code> (<code><a href="https://www.suse.com/security/cve/CVE-2026-123535.html">CVE-2026-123535</a></code>, <code><a href="https://bugzilla.suse.com/show_bug.cgi?id=1290056">bsc#1290056</a></code>), and <code>static_url()</code> path traversal hashing (<code><a href="https://www.suse.com/security/cve/CVE-2026-123534.html">CVE-2026-123534</a></code>, <code><a href="https://bugzilla.suse.com/show_bug.cgi?id=1290054">bsc#1290054</a></code>).</p>
+</li>
+<li>
+<p>Backported DoS and decompression/parsing fixes across Python libraries: <code>python-httpx</code> bounded compressed response decoding (<code><a href="https://www.suse.com/security/cve/CVE-2026-142228.html">CVE-2026-142228</a></code>, <code><a href="https://bugzilla.suse.com/show_bug.cgi?id=1293117">bsc#1293117</a></code>), <code>python-dnspython</code> DNS compression pointer hop limits (<code><a href="https://www.suse.com/security/cve/CVE-2026-114605.html">CVE-2026-114605</a></code>, <code><a href="https://bugzilla.suse.com/show_bug.cgi?id=1287482">bsc#1287482</a></code>), <code>python-pyasn1</code> ASN.1 decoding fixes (<code><a href="https://www.suse.com/security/cve/CVE-2026-119195.html">CVE-2026-119195</a></code>, <code><a href="https://www.suse.com/security/cve/CVE-2026-119196.html">CVE-2026-119196</a></code>, <code><a href="https://www.suse.com/security/cve/CVE-2026-119197.html">CVE-2026-119197</a></code>), <code>python-configobj</code> section-parsing ReDoS protection (<code><a href="https://www.suse.com/security/cve/CVE-2026-112300.html">CVE-2026-112300</a></code>, <code><a href="https://bugzilla.suse.com/show_bug.cgi?id=1286097">bsc#1286097</a></code>), <code>python313</code> security patches (3.13.18-5.1 in <code>uyuni-server-postgresql</code>), and removal of compromised eMudhra and Chunghwa Telecom ePKI root CAs in <code>python-certifi</code> (<code><a href="https://bugzilla.suse.com/show_bug.cgi?id=1286261">bsc#1286261</a></code>, <code><a href="https://bugzilla.suse.com/show_bug.cgi?id=1287723">bsc#1287723</a></code>).</p>
+</li>
+<li>
+<p>Updated <code>curl</code> and <code>libcurl</code> to 8.22.0 across server, proxy, attestation, hub, migration, and monitoring images, resolving multiple connection-reuse, mTLS matching (<code><a href="https://www.suse.com/security/cve/CVE-2026-8932.html">CVE-2026-8932</a></code>, <code><a href="https://bugzilla.suse.com/show_bug.cgi?id=1268414">bsc#1268414</a></code>), Digest auth leak (<code><a href="https://www.suse.com/security/cve/CVE-2026-11856.html">CVE-2026-11856</a></code>, <code><a href="https://bugzilla.suse.com/show_bug.cgi?id=1268426">bsc#1268426</a></code>), SSH verification (<code><a href="https://www.suse.com/security/cve/CVE-2026-12064.html">CVE-2026-12064</a></code>, <code><a href="https://bugzilla.suse.com/show_bug.cgi?id=1268427">bsc#1268427</a></code>), WebSocket memory exhaustion (<code><a href="https://www.suse.com/security/cve/CVE-2026-11586.html">CVE-2026-11586</a></code>, <code><a href="https://bugzilla.suse.com/show_bug.cgi?id=1268425">bsc#1268425</a></code>), and HTTP/2 vulnerabilities.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Cryptography, SSH, and authentication:</strong></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Updated <code>openssl-3</code> across server, proxy, attestation, hub, migration, monitoring, and PostgreSQL images (security fixes including <code><a href="https://www.suse.com/security/cve/CVE-2026-124709.html">CVE-2026-124709</a></code>, <code><a href="https://www.suse.com/security/cve/CVE-2026-35190.html">CVE-2026-35190</a></code>, <code><a href="https://www.suse.com/security/cve/CVE-2026-88822.html">CVE-2026-88822</a></code>, <code><a href="https://www.suse.com/security/cve/CVE-2026-88823.html">CVE-2026-88823</a></code>) and restricted hard-wired <code>jitterentropy</code> DRBG seeding to FIPS mode (<code><a href="https://bugzilla.suse.com/show_bug.cgi?id=1284384">bsc#1284384</a></code>), eliminating tens of milliseconds of startup CPU overhead per short-lived process outside FIPS mode.</p>
+</li>
+<li>
+<p>Fixed a stack-based buffer overflow in <code>pr_float</code> in <code>libgpg-error</code> (<code><a href="https://bugzilla.suse.com/show_bug.cgi?id=1263054">bsc#1263054</a></code>) across server, proxy, attestation, hub, migration, and monitoring images.</p>
+</li>
+<li>
+<p>Updated <code>openssh</code> (10.0p2-160000.8.1 in <code>uyuni-proxy-ssh</code>) with backported post-quantum <code>mlkem768nistp256-sha256</code> key exchange enabled by default, tighter <code>0600</code> permissions on <code>*-permit-root-login.conf</code> (<code><a href="https://bugzilla.suse.com/show_bug.cgi?id=1285690">bsc#1285690</a></code>), and 11 upstream CVE fixes; updated <code>jsch</code> to 2.28.7 (<code><a href="https://www.suse.com/security/cve/CVE-2026-86231.html">CVE-2026-86231</a></code>, <code><a href="https://bugzilla.suse.com/show_bug.cgi?id=1279889">bsc#1279889</a></code>) with RFC 8268 DH range checks and SFTP extension bounds checks; and fixed <code>libssh</code> ignoring explicit URL usernames when <code>User</code> is set in SSH config (<code><a href="https://bugzilla.suse.com/show_bug.cgi?id=1279934">bsc#1279934</a></code>).</p>
+</li>
+<li>
+<p>Backported authentication and privilege-boundary fixes in <code>krb5</code> (PAC/CAMMAC checksum and <code>kadmind</code> validation fixes including <code><a href="https://www.suse.com/security/cve/CVE-2026-111423.html">CVE-2026-111423</a></code>, <code><a href="https://www.suse.com/security/cve/CVE-2026-71199.html">CVE-2026-71199</a></code>, <code><a href="https://www.suse.com/security/cve/CVE-2026-107884.html">CVE-2026-107884</a></code>, plus 1.22.4 KDC/lockout fixes <code><a href="https://www.suse.com/security/cve/CVE-2026-138338.html">CVE-2026-138338</a></code>, <code><a href="https://www.suse.com/security/cve/CVE-2026-131918.html">CVE-2026-131918</a></code>, <code><a href="https://www.suse.com/security/cve/CVE-2026-144716.html">CVE-2026-144716</a></code> in <code>uyuni-server-postgresql</code>), <code>sssd</code> (log rotation via <code>systemctl</code> <code><a href="https://bugzilla.suse.com/show_bug.cgi?id=1246537">bsc#1246537</a></code> and 24 CVE fixes), <code>sudo</code> (<code>TZ</code> time-restriction bypass <code><a href="https://www.suse.com/security/cve/CVE-2026-96512.html">CVE-2026-96512</a></code>, <code><a href="https://bugzilla.suse.com/show_bug.cgi?id=1282571">bsc#1282571</a></code>, and <code>sudoers.d</code> file permission fixes), and <code>shadow</code> (<code><a href="https://www.suse.com/security/cve/CVE-2026-135901.html">CVE-2026-135901</a></code>, <code><a href="https://www.suse.com/security/cve/CVE-2026-150246.html">CVE-2026-150246</a></code>).</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Repository management, XML/archive parsing, and core system libraries:</strong></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Updated <code>libsolv</code> to 0.7.41 (~20% faster <code>repo_add_solv</code> processing, <code>POOL_FLAG_NOWHATPROVIDESSHRINK</code> pool control, and hardening fixes <code><a href="https://www.suse.com/security/cve/CVE-2026-104621.html">CVE-2026-104621</a></code>, <code><a href="https://www.suse.com/security/cve/CVE-2026-104622.html">CVE-2026-104622</a></code>, <code><a href="https://www.suse.com/security/cve/CVE-2026-104624.html">CVE-2026-104624</a></code>), <code>libzypp</code> to 17.38.17 (fixing a hanging event loop on failed <code>curl</code> option setup and adding a 60-second <code>download.min_download_speed_time</code> default in <code>zypp.conf</code>), <code>zypper</code> to 1.14.102 (replacing shell-based pager execution with <code>execvp</code>, reporting missing issue numbers in <code>list-patches</code>, <code><a href="https://bugzilla.suse.com/show_bug.cgi?id=1275036">bsc#1275036</a></code>, and fixing optional patch selection via <code>--category</code>, <code><a href="https://bugzilla.suse.com/show_bug.cgi?id=1283249">bsc#1283249</a></code>), and <code>rpm</code> (fixing <code>fapolicyd</code> plugin <code>EAGAIN</code> busy loops and command injection in <code>rpmbuild -t</code> / <code>rpmuncompress</code>, <code><a href="https://www.suse.com/security/cve/CVE-2026-84837.html">CVE-2026-84837</a></code>, <code><a href="https://www.suse.com/security/cve/CVE-2026-78367.html">CVE-2026-78367</a></code>, <code><a href="https://www.suse.com/security/cve/CVE-2026-84233.html">CVE-2026-84233</a></code>, <code><a href="https://www.suse.com/security/cve/CVE-2026-84838.html">CVE-2026-84838</a></code>).</p>
+</li>
+<li>
+<p>Added XDR decoding bounds and node-count limits in <code>libtirpc</code> (<code><a href="https://www.suse.com/security/cve/CVE-2026-85231.html">CVE-2026-85231</a></code>, <code><a href="https://www.suse.com/security/cve/CVE-2026-85977.html">CVE-2026-85977</a></code>, <code><a href="https://bugzilla.suse.com/show_bug.cgi?id=1292708">bsc#1292708</a></code> in <code>uyuni-server</code>), fixed a denial-of-service issue in <code>net-snmp&#8217;s `smux_accept()</code> (<code><a href="https://www.suse.com/security/cve/CVE-2026-89147.html">CVE-2026-89147</a></code>, <code><a href="https://bugzilla.suse.com/show_bug.cgi?id=1280066">bsc#1280066</a></code> in <code>uyuni-server</code>), and prevented out-of-tree file creation in <code>patch</code> (<code><a href="https://www.suse.com/security/cve/CVE-2026-115207.html">CVE-2026-115207</a></code>, <code><a href="https://bugzilla.suse.com/show_bug.cgi?id=1286941">bsc#1286941</a></code> in <code>uyuni-server</code>).</p>
+</li>
+<li>
+<p>Fixed <code>e2fsck</code> <code>orphan_file</code> handling in <code>e2fsprogs</code> (<code><a href="https://bugzilla.suse.com/show_bug.cgi?id=1288771">bsc#1288771</a></code> across server, migration, proxy, and monitoring images).</p>
+</li>
+<li>
+<p>Backported security patches across <code>expat</code> (<code><a href="https://www.suse.com/security/cve/CVE-2026-137951.html">CVE-2026-137951</a></code>, <code><a href="https://www.suse.com/security/cve/CVE-2026-137992.html">CVE-2026-137992</a></code>, <code><a href="https://www.suse.com/security/cve/CVE-2026-139881.html">CVE-2026-139881</a></code>, and 2.10.0 parser fixes), <code>libxml2</code> (9 CVEs including <code><a href="https://www.suse.com/security/cve/CVE-2026-86144.html">CVE-2026-86144</a></code>, <code><a href="https://www.suse.com/security/cve/CVE-2026-86142.html">CVE-2026-86142</a></code>, <code><a href="https://www.suse.com/security/cve/CVE-2026-86138.html">CVE-2026-86138</a></code>), <code>sqlite3</code> (3.54.1, 11 CVEs including <code><a href="https://www.suse.com/security/cve/CVE-2026-119586.html">CVE-2026-119586</a></code>), <code>zstd</code> (<code><a href="https://www.suse.com/security/cve/CVE-2026-124851.html">CVE-2026-124851</a></code>), <code>libselinux</code> (<code><a href="https://bugzilla.suse.com/show_bug.cgi?id=1291899">bsc#1291899</a></code> path traversal fix in <code>getseuser()</code>) and <code>libsemanage</code> (<code><a href="https://bugzilla.suse.com/show_bug.cgi?id=1291898">bsc#1291898</a></code> NSS file-context injection fix), <code>rsyslog</code> (20 CVEs), <code>bind</code> (9.20.30, 4 CVEs), <code>samba</code> client libraries (4 CVEs), <code>glibc</code> (7 CVEs in <code>uyuni-server-postgresql</code>), and <code>util-linux</code> (6 CVEs).</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_known_issue_stale_repomd_xml_and_updateinfo_404_errors_behind_proxies">Known Issue: stale <code>repomd.xml</code> and <code>updateinfo</code> 404 errors behind proxies</h5>
+<div class="paragraph">
+<p><strong>Stale <code>repomd.xml</code> and <code>updateinfo</code> 404 errors behind proxies:</strong> After <code>apache2</code> 2.4.72, responses under <code>/rhn/manager/download</code> carrying a static <code>ETag: "0"</code> can cause proxies to keep serving stale <code>repomd.xml</code> metadata after Taskomatic regenerates a channel, resulting in HTTP 404 errors for <code>updateinfo</code> files in <code>/var/log/rhn/rhn_web_ui.log</code> (<a href="https://bugzilla.suse.com/show_bug.cgi?id=1297003">bsc#1297003</a>, SUSE TID <a href="https://support.scc.suse.com/s/redirect?id=000023157">000023157</a>).</p>
+</div>
+<div class="paragraph">
+<p>As a temporary workaround and until the new release will be provided, disable ETags inside the server container and restart the server:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre># mgrctl exec -- sh -c 'echo "FileETag None" &gt; /etc/apache2/conf.d/zz-noetag-bsc1297003.conf'
+# mgradm restart</pre>
+</div>
+</div>
+</div>
+</div>
 <div class="sect3">
 <h4 id="_version_2026_11">Version 2026.11</h4>
 <div class="sect4">
@@ -4288,6 +4422,17 @@ For SUSE Linux Enterprise Micro 5.3 and 5.4, the <code>instance-flavor-check</co
 <p>In the meanwhile, please vist the <a href="https://www.suse.com/support/kb/doc/?id=000021226">SUSE Knowledgebase</a> for more information about the issue and possible workarounds that also apply to Uyuni.</p>
 </div>
 </div>
+<div class="sect2">
+<h3 id="_salt_ssh_not_available_for_transactional_systems">Salt-SSH not available for transactional systems</h3>
+<div class="paragraph">
+<p>Salt SSH client (salt-ssh contact method) is not available for transactional systems at the moment.</p>
+</div>
+<div class="paragraph">
+<p>This means management through salt ssh is not available, as of today, for:
+- SUSE Linux (SL) Micro or SUSE Linux Enterprise (SLE) Micro
+- openSUSE Leap Micro</p>
+</div>
+</div>
 </div>
 </div>
 <div class="sect1">
@@ -4390,7 +4535,7 @@ For SUSE Linux Enterprise Micro 5.3 and 5.4, the <code>instance-flavor-check</co
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-25 13:55:05 +0100
+Last updated 2026-12-22 17:14:14 +0100
 </div>
 </div>
 </body>
