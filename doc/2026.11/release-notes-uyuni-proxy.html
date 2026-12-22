@@ -786,7 +786,7 @@ p { margin-bottom: 1.25rem; }
 <h1>Release notes for Uyuni Proxy</h1>
 <div class="details">
 <span id="author" class="author">Version 2026.11</span><br>
-<span id="revdate">2026-12-21 19:34:45 +0100</span>
+<span id="revdate">2026-12-22 17:15:28 +0100</span>
 </div>
 <div id="toc" class="toc">
 <div id="toctitle">Table of Contents</div>
@@ -968,7 +968,8 @@ p { margin-bottom: 1.25rem; }
 </li>
 <li>
 <p><strong>TLS, certificates, and networking:</strong></p>
-</li>
+<div class="ulist">
+<ul>
 <li>
 <p>Updated <code>curl</code> and <code>libcurl</code> to 8.22.0 across proxy containers, resolving connection-reuse mTLS matching (<a href="https://www.suse.com/security/cve/CVE-2026-8932.html">CVE-2026-8932</a>, <a href="https://bugzilla.suse.com/show_bug.cgi?id=1268414">bsc#1268414</a>), Digest auth leaks (<a href="https://www.suse.com/security/cve/CVE-2026-11856.html">CVE-2026-11856</a>, <a href="https://bugzilla.suse.com/show_bug.cgi?id=1268426">bsc#1268426</a>), SSH verification (<a href="https://www.suse.com/security/cve/CVE-2026-12064.html">CVE-2026-12064</a>, <a href="https://bugzilla.suse.com/show_bug.cgi?id=1268427">bsc#1268427</a>), and WebSocket memory exhaustion (<a href="https://www.suse.com/security/cve/CVE-2026-11586.html">CVE-2026-11586</a>, <a href="https://bugzilla.suse.com/show_bug.cgi?id=1268425">bsc#1268425</a>).</p>
 </li>
@@ -980,6 +981,9 @@ p { margin-bottom: 1.25rem; }
 </li>
 <li>
 <p>Updated <code>python-certifi</code> in <code>uyuni-proxy-tftpd</code> to remove compromised eMudhra and Chunghwa Telecom ePKI root CAs (<a href="https://bugzilla.suse.com/show_bug.cgi?id=1286261">bsc#1286261</a>, <a href="https://bugzilla.suse.com/show_bug.cgi?id=1287723">bsc#1287723</a>).</p>
+</li>
+</ul>
+</div>
 </li>
 <li>
 <p><strong>Storage and RPM updates:</strong> Fixed <code>e2fsck</code> <code>orphan_file</code> handling in <code>e2fsprogs</code> (<a href="https://bugzilla.suse.com/show_bug.cgi?id=1288771">bsc#1288771</a> in <code>uyuni-proxy-squid</code> and <code>uyuni-proxy-ssh</code>), and updated <code>rpm</code> across <code>uyuni-proxy-httpd</code>, <code>uyuni-proxy-salt-broker</code>, <code>uyuni-proxy-squid</code>, <code>uyuni-proxy-ssh</code>, and <code>uyuni-proxy-tftpd</code> with fixes for <code>fapolicyd</code> <code>EAGAIN</code> busy loops and command injection in <code>rpmbuild -t</code> and <code>rpmuncompress</code> (<a href="https://www.suse.com/security/cve/CVE-2026-84837.html">CVE-2026-84837</a>, <a href="https://www.suse.com/security/cve/CVE-2026-78367.html">CVE-2026-78367</a>, <a href="https://www.suse.com/security/cve/CVE-2026-84233.html">CVE-2026-84233</a>, <a href="https://www.suse.com/security/cve/CVE-2026-84838.html">CVE-2026-84838</a>).</p>
@@ -1236,7 +1240,7 @@ p { margin-bottom: 1.25rem; }
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-21 19:34:45 +0100
+Last updated 2026-12-22 17:15:28 +0100
 </div>
 </div>
 </body>
