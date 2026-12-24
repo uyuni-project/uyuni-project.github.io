@@ -195,13 +195,17 @@ header .cta-section {
   min-height: 300px;
 }
 
+.accordion .accordion-wrap {
+  margin: 10px 0;
+}
+
 .accordion .accordion-header h2 {
   /* background: #E8E8E8; */
   font-size: 16px;
   color: #707070;
   font-weight: 500;
   padding: 10px 20px;
-  margin: 10px 0;
+  margin: 0;
   background-color: rgba(0, 0, 0, 0.05);
 }
 
@@ -225,8 +229,13 @@ header .cta-section {
 
 .accordion  .accordion-content {
   background: #f5f5f5;
-  padding: 8px 21px;
   font-weight: 400;
+}
+
+.accordion .accordion-content p {
+  border-top: 10px solid #fff;
+  padding: 8px 21px 24px;
+  margin-bottom: 0;
 }
 
 .accordion-plus {
